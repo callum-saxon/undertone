@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Windows app: tray icon, shortcuts, audio capture and windows.
+       Everything else (AI, speech, meetings, files) is in Undertone.Engine. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Only for the notification-area icon. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Lets the app build (not run) on Linux and macOS too. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>Undertone</AssemblyName>
+    <RootNamespace>Undertone.Desktop</RootNamespace>
+    <ApplicationIcon>Assets\Undertone.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <!-- For the few Windows functions called directly (shortcuts, key storage). -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- WPF reads per-monitor DPI from app.manifest; that Windows Forms check does not apply. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WPF and Windows Forms share many type names; this app uses WPF's. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Undertone.Engine\Undertone.Engine.csproj" />
+    <!-- Windows audio (WASAPI): the microphone and the computer's sound. -->
+    <PackageReference Include="NAudio.Wasapi" Version="3.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Undertone.ico" />
+    <!-- The starter files, copied into Documents\Undertone\Context on first run. -->
+    <Content Include="..\..\..\context\**\*" Exclude="..\..\..\context\README.md" LinkBase="StarterContext" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Whisper.net ships its speech engine for every platform; a published
+       Windows build only needs the one for its own processor. -->
+  <Target Name="KeepOnlyThisPlatformsSpeechEngine" AfterTargets="Publish" Condition="'$(RuntimeIdentifier)' != '' And Exists('$(PublishDir)runtimes')">
+    <ItemGroup>
+      <_SpeechRuntimeFolder Include="$([System.IO.Directory]::GetDirectories('$(PublishDir)runtimes'))" />
+      <_OtherSpeechRuntimeFolder Include="@(_SpeechRuntimeFolder)" Condition="'%(Filename)%(Extension)' != '$(RuntimeIdentifier)'" />
+    </ItemGroup>
+    <RemoveDir Directories="@(_OtherSpeechRuntimeFolder)" />
+  </Target>
+</Project>

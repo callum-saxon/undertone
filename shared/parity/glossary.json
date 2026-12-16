@@ -1,0 +1,240 @@
+{
+  "aliases.(ADC)" : [
+    "ADC"
+  ],
+  "aliases.Antibody-drug conjugate (ADC)" : [
+    "Antibody-drug conjugate",
+    "ADC"
+  ],
+  "aliases.B" : [
+
+  ],
+  "aliases.C. diff" : [
+    "C. diff"
+  ],
+  "aliases.Cell (biology) / cells, tissue" : [
+    "Cell",
+    "cells",
+    "tissue",
+    "biology"
+  ],
+  "aliases.Payload / linker" : [
+    "Payload",
+    "linker"
+  ],
+  "aliases.Phase 1, 2, 3" : [
+    "Phase 1"
+  ],
+  "from" : [
+    {
+      "aliases" : [
+        "NPS"
+      ],
+      "explanation" : "net promoter score.",
+      "source" : "notes/company.md",
+      "term" : "NPS"
+    },
+    {
+      "aliases" : [
+        "Gut microbiome"
+      ],
+      "explanation" : "the bacteria living in the gut.",
+      "source" : "notes/glossary.md",
+      "term" : "Gut microbiome"
+    },
+    {
+      "aliases" : [
+        "Antibody-drug conjugate",
+        "ADC"
+      ],
+      "explanation" : "an antibody that carries a toxic payload to a cancer cell.",
+      "source" : "notes/glossary.md",
+      "term" : "Antibody-drug conjugate (ADC)"
+    },
+    {
+      "aliases" : [
+        "Payload",
+        "linker"
+      ],
+      "explanation" : "the poison an ADC carries, and the joint that holds it on.",
+      "source" : "notes/glossary.md",
+      "term" : "Payload / linker"
+    },
+    {
+      "aliases" : [
+        "Phase 1"
+      ],
+      "explanation" : "the stages of human trials.",
+      "source" : "notes/glossary.md",
+      "term" : "Phase 1, 2, 3"
+    },
+    {
+      "aliases" : [
+        "16S rRNA sequencing"
+      ],
+      "explanation" : "reading one gene to tell which bacteria are present.",
+      "source" : "notes/glossary.md",
+      "term" : "16S rRNA sequencing (16S)"
+    },
+    {
+      "aliases" : [
+        "Bridging study"
+      ],
+      "explanation" : "the extra study a regulator asks for in a new region.",
+      "source" : "notes/glossary.md",
+      "term" : "Bridging study"
+    },
+    {
+      "aliases" : [
+        "Bacterium",
+        "bacteria"
+      ],
+      "explanation" : "a single-celled living thing.",
+      "source" : "notes/glossary.md",
+      "term" : "Bacterium / bacteria"
+    },
+    {
+      "aliases" : [
+        "Assay"
+      ],
+      "explanation" : "a lab test that measures something.",
+      "source" : "notes/glossary.md",
+      "term" : "Assay"
+    },
+    {
+      "aliases" : [
+        "Not a term"
+      ],
+      "explanation" : "bold words outside a glossary section are ignored.",
+      "source" : "notes/glossary.md",
+      "term" : "Not a term"
+    }
+  ],
+  "matches.0" : [
+    "Gut microbiome",
+    "Antibody-drug conjugate (ADC)"
+  ],
+  "matches.1" : [
+    "Payload / linker"
+  ],
+  "matches.2" : [
+    "Bacterium / bacteria",
+    "Assay"
+  ],
+  "matches.3" : [
+    "Bridging study",
+    "Phase 1, 2, 3"
+  ],
+  "matches.4" : [
+
+  ],
+  "matches.5" : [
+
+  ],
+  "matches.excluding" : [
+    "Antibody-drug conjugate (ADC)"
+  ],
+  "parse" : [
+    {
+      "aliases" : [
+        "Gut microbiome"
+      ],
+      "explanation" : "the bacteria living in the gut.",
+      "source" : "glossary.md",
+      "term" : "Gut microbiome"
+    },
+    {
+      "aliases" : [
+        "Antibody-drug conjugate",
+        "ADC"
+      ],
+      "explanation" : "an antibody that carries a toxic payload to a cancer cell.",
+      "source" : "glossary.md",
+      "term" : "Antibody-drug conjugate (ADC)"
+    },
+    {
+      "aliases" : [
+        "Payload",
+        "linker"
+      ],
+      "explanation" : "the poison an ADC carries, and the joint that holds it on.",
+      "source" : "glossary.md",
+      "term" : "Payload / linker"
+    },
+    {
+      "aliases" : [
+        "Phase 1"
+      ],
+      "explanation" : "the stages of human trials.",
+      "source" : "glossary.md",
+      "term" : "Phase 1, 2, 3"
+    },
+    {
+      "aliases" : [
+        "16S rRNA sequencing"
+      ],
+      "explanation" : "reading one gene to tell which bacteria are present.",
+      "source" : "glossary.md",
+      "term" : "16S rRNA sequencing (16S)"
+    },
+    {
+      "aliases" : [
+        "Bridging study"
+      ],
+      "explanation" : "the extra study a regulator asks for in a new region.",
+      "source" : "glossary.md",
+      "term" : "Bridging study"
+    },
+    {
+      "aliases" : [
+        "Bacterium",
+        "bacteria"
+      ],
+      "explanation" : "a single-celled living thing.",
+      "source" : "glossary.md",
+      "term" : "Bacterium / bacteria"
+    },
+    {
+      "aliases" : [
+        "Assay"
+      ],
+      "explanation" : "a lab test that measures something.",
+      "source" : "glossary.md",
+      "term" : "Assay"
+    }
+  ],
+  "parse.sections" : [
+    {
+      "aliases" : [
+        "NPS"
+      ],
+      "explanation" : "net promoter score",
+      "source" : "notes.md",
+      "term" : "NPS"
+    },
+    {
+      "aliases" : [
+        "QC"
+      ],
+      "explanation" : "quality control",
+      "source" : "notes.md",
+      "term" : "QC"
+    }
+  ],
+  "parse.wholeFile" : [
+    {
+      "aliases" : [
+        "Mission"
+      ],
+      "explanation" : "better medicines, sooner",
+      "source" : "g.md",
+      "term" : "Mission"
+    }
+  ],
+  "sameWord.0" : true,
+  "sameWord.1" : true,
+  "sameWord.2" : true,
+  "sameWord.3" : true,
+  "sameWord.4" : false,
+  "sameWord.5" : true
+}

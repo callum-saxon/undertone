@@ -1,0 +1,109 @@
+{
+  "anthropic.0" : [
+    {
+      "cacheReadTokens" : 3000,
+      "cacheWriteTokens" : 0,
+      "inputTokens" : 12,
+      "outputTokens" : null,
+      "type" : "usage"
+    }
+  ],
+  "anthropic.1" : [
+    {
+      "text" : "SAY:",
+      "type" : "text"
+    }
+  ],
+  "anthropic.2" : [
+
+  ],
+  "anthropic.3" : [
+    {
+      "cacheReadTokens" : null,
+      "cacheWriteTokens" : null,
+      "inputTokens" : null,
+      "outputTokens" : 42,
+      "type" : "usage"
+    },
+    {
+      "reason" : "end_turn",
+      "type" : "stop"
+    }
+  ],
+  "anthropic.4" : [
+    {
+      "message" : "Overloaded",
+      "type" : "error"
+    }
+  ],
+  "error.0" : "The API key was not accepted. Check it in Settings, under AI.",
+  "error.1" : "Not allowed for this org",
+  "error.2" : "This key is not allowed to use that model or feature.",
+  "error.3" : "model: claude-x",
+  "error.4" : "The request was too large. Try fewer or smaller context files.",
+  "error.5" : "Too many requests right now (rate limit). Try again in a moment.",
+  "error.6" : "The AI service had a problem (529). Try again in a moment.",
+  "error.7" : "max_tokens: too large",
+  "error.8" : "top-level message",
+  "error.9" : "The request failed (418).",
+  "openai.0" : [
+    {
+      "text" : "Hel",
+      "type" : "text"
+    }
+  ],
+  "openai.1" : [
+    {
+      "reason" : "max_tokens",
+      "type" : "stop"
+    },
+    {
+      "cacheReadTokens" : null,
+      "cacheWriteTokens" : null,
+      "inputTokens" : 10,
+      "outputTokens" : 5,
+      "type" : "usage"
+    }
+  ],
+  "openai.2" : [
+    {
+      "reason" : "stop",
+      "type" : "stop"
+    }
+  ],
+  "openai.3" : [
+    {
+      "reason" : null,
+      "type" : "stop"
+    }
+  ],
+  "openai.4" : [
+    {
+      "message" : "model not found",
+      "type" : "error"
+    }
+  ],
+  "openai.5" : [
+    {
+      "message" : "plain error",
+      "type" : "error"
+    }
+  ],
+  "openai.6" : [
+
+  ],
+  "sse" : [
+    {
+      "data" : "{\"type\":\"message_start\"}",
+      "event" : "message_start"
+    },
+    {
+      "data" : "no space",
+      "event" : null
+    },
+    {
+      "data" : "{\"a\":1}",
+      "event" : null
+    }
+  ]
+}

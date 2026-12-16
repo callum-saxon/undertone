@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Undertone.Core/Undertone.Core.csproj" />
+    <Project Path="src/Undertone.Engine/Undertone.Engine.csproj" />
+    <Project Path="src/Undertone/Undertone.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Undertone.Tests/Undertone.Tests.csproj" />
+  </Folder>
+</Solution>

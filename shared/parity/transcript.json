@@ -1,0 +1,248 @@
+{
+  "clip.noSpace" : "Super…",
+  "clip.short" : "Short text",
+  "clip.word" : "The quick brown…",
+  "clock" : [
+    "0:00",
+    "0:05",
+    "0:59",
+    "1:00",
+    "4:05",
+    "59:59",
+    "1:00:00",
+    "1:02:05",
+    "0:00"
+  ],
+  "dateLong" : "Wednesday 16 December 2026, 10:15",
+  "echo" : [
+    true,
+    true,
+    false,
+    false,
+    false
+  ],
+  "folderStamp" : "2026-12-16 10.15",
+  "keepEnd.line" : "third line",
+  "keepEnd.noLine" : "ghij",
+  "keepEnd.short" : "one\ntwo",
+  "lines" : "[0:00] Them: Morning all, shall we start with the microbiome results?\n[0:03] Me: Yes, I've got the 16S data here.\n[0:06] Them: Alex, how does the bridging study timeline look?\n[1:05] Room: The gut microbiome and ADCs both came up.\n[1:02:05] Them: Any thoughts on the in-silico trial?",
+  "lines.names" : "[0:00] Them: Morning all, shall we start with the microbiome results?\n[0:03] Alex: Yes, I've got the 16S data here.\n[0:06] Them: Alex, how does the bridging study timeline look?\n[1:05] Everyone: The gut microbiome and ADCs both came up.\n[1:02:05] Them: Any thoughts on the in-silico trial?",
+  "markdown" : "# Pipeline review\n\nWednesday 16 December 2026, 10:15 · 1:02:10\n\n**Them** [0:00]  \nMorning all, shall we start with the microbiome results?\n\n**Me** [0:03]  \nYes, I've got the 16S data here.\n\n**Them** [0:06]  \nAlex, how does the bridging study timeline look?\n\n**Room** [1:05]  \nThe gut microbiome and ADCs both came up.\n\n**Them** [1:02:05]  \nAny thoughts on the in-silico trial?\n\n",
+  "markdown.empty" : "# Meeting\n\nWednesday 16 December 2026, 10:15 · 0:00\n\n_No speech was transcribed._\n",
+  "merged" : [
+    {
+      "end" : 7,
+      "speaker" : "them",
+      "start" : 0,
+      "text" : "First part. Second part."
+    },
+    {
+      "end" : 12,
+      "speaker" : "them",
+      "start" : 11.5,
+      "text" : "Too late."
+    },
+    {
+      "end" : 13,
+      "speaker" : "me",
+      "start" : 12.5,
+      "text" : "Mine."
+    },
+    {
+      "end" : 14,
+      "speaker" : "them",
+      "start" : 13.5,
+      "text" : "Back to them."
+    }
+  ],
+  "speakerNames" : [
+    "Me",
+    "Team",
+    "Room"
+  ],
+  "transcript.append" : [
+    {
+      "end" : 2,
+      "speaker" : "me",
+      "start" : 1,
+      "text" : "Earlier"
+    },
+    {
+      "end" : 6,
+      "speaker" : "them",
+      "start" : 5,
+      "text" : "Later"
+    },
+    {
+      "end" : 7,
+      "speaker" : "them",
+      "start" : 5.5,
+      "text" : "Middle"
+    },
+    {
+      "end" : 8,
+      "speaker" : "me",
+      "start" : 8,
+      "text" : "End before start"
+    }
+  ],
+  "transcript.duration" : 8,
+  "transcript.last" : [
+    {
+      "end" : 7,
+      "speaker" : "them",
+      "start" : 5.5,
+      "text" : "Middle"
+    },
+    {
+      "end" : 8,
+      "speaker" : "me",
+      "start" : 8,
+      "text" : "End before start"
+    }
+  ],
+  "transcript.since" : [
+    {
+      "end" : 6,
+      "speaker" : "them",
+      "start" : 5,
+      "text" : "Later"
+    },
+    {
+      "end" : 7,
+      "speaker" : "them",
+      "start" : 5.5,
+      "text" : "Middle"
+    },
+    {
+      "end" : 8,
+      "speaker" : "me",
+      "start" : 8,
+      "text" : "End before start"
+    }
+  ],
+  "transcript.tail" : [
+    {
+      "end" : 6,
+      "speaker" : "them",
+      "start" : 5,
+      "text" : "Later"
+    },
+    {
+      "end" : 7,
+      "speaker" : "them",
+      "start" : 5.5,
+      "text" : "Middle"
+    },
+    {
+      "end" : 8,
+      "speaker" : "me",
+      "start" : 8,
+      "text" : "End before start"
+    }
+  ],
+  "transcript.wordCount" : 6,
+  "voices.lines" : "[0:00] Speaker 1: Hello from one.\n[0:03] Speaker 1: Still one.\n[0:05] Speaker 2: Now two.\n[0:06] Me: Me.\n[0:08] Room: Room, no voice.\n[0:09] Speaker 3: Room voice three.",
+  "voices.markdown" : "# Voices\n\nWednesday 16 December 2026, 10:15 · 0:10\n\n**Speaker 1** [0:00]  \nHello from one. Still one.\n\n**Speaker 2** [0:05]  \nNow two.\n\n**Me** [0:06]  \nMe.\n\n**Room** [0:08]  \nRoom, no voice.\n\n**Speaker 3** [0:09]  \nRoom voice three.\n\n",
+  "voices.merged" : [
+    {
+      "end" : 4,
+      "speaker" : "them",
+      "start" : 0,
+      "text" : "Hello from one. Still one.",
+      "voice" : 1
+    },
+    {
+      "end" : 6,
+      "speaker" : "them",
+      "start" : 5,
+      "text" : "Now two.",
+      "voice" : 2
+    },
+    {
+      "end" : 7,
+      "speaker" : "me",
+      "start" : 6.5,
+      "text" : "Me.",
+      "voice" : 1
+    },
+    {
+      "end" : 9,
+      "speaker" : "room",
+      "start" : 8,
+      "text" : "Room, no voice."
+    },
+    {
+      "end" : 10,
+      "speaker" : "room",
+      "start" : 9.5,
+      "text" : "Room voice three.",
+      "voice" : 3
+    }
+  ],
+  "voices.record" : {
+    "cards" : [
+
+    ],
+    "id" : "12345678-1234-1234-1234-123456789012",
+    "mode" : "online",
+    "segments" : [
+      {
+        "end" : 2,
+        "id" : "00000000-0000-0000-0000-000000000000",
+        "speaker" : "them",
+        "start" : 0,
+        "text" : "Hello from one.",
+        "voice" : 1
+      },
+      {
+        "end" : 4,
+        "id" : "00000000-0000-0000-0000-000000000000",
+        "speaker" : "them",
+        "start" : 3,
+        "text" : "Still one.",
+        "voice" : 1
+      },
+      {
+        "end" : 6,
+        "id" : "00000000-0000-0000-0000-000000000000",
+        "speaker" : "them",
+        "start" : 5,
+        "text" : "Now two.",
+        "voice" : 2
+      }
+    ],
+    "startedAt" : "2026-12-16T10:15:00Z",
+    "title" : "Voices"
+  },
+  "words.0" : [
+    "in",
+    "silico",
+    "trials"
+  ],
+  "words.1" : [
+    "naïve",
+    "café",
+    "s",
+    "16s",
+    "rrna",
+    "done"
+  ],
+  "words.2" : [
+
+  ],
+  "words.3" : [
+    "c",
+    "diff",
+    "e",
+    "coli",
+    "2x"
+  ],
+  "words.4" : [
+    "über",
+    "fast",
+    "λ",
+    "phage",
+    "3µm"
+  ]
+}

@@ -1,0 +1,308 @@
+<Window x:Class="Undertone.Desktop.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:Undertone.Core;assembly=Undertone.Core"
+        xmlns:views="clr-namespace:Undertone.Desktop.Views"
+        Title="Undertone settings" Width="640" Height="720" MinWidth="520" MinHeight="480"
+        Background="{StaticResource GroundBrush}" Foreground="{StaticResource InkBrush}"
+        FontFamily="{StaticResource TextFont}" FontSize="13" WindowStartupLocation="CenterScreen"
+        PreviewKeyDown="OnPreviewKeyDown">
+    <Window.Resources>
+        <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="Margin" Value="0,6,0,0" />
+        </Style>
+        <Style x:Key="Section" TargetType="StackPanel">
+            <Setter Property="Margin" Value="0,0,0,26" />
+        </Style>
+        <Style x:Key="Page" TargetType="ScrollViewer">
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+            <Setter Property="Padding" Value="24,18,24,12" />
+        </Style>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="MinWidth" Value="260" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+    </Window.Resources>
+
+    <TabControl x:Name="Tabs" Margin="8,8,8,8" Background="Transparent">
+        <!-- Get started -->
+        <TabItem Header="Get started" x:Name="GetStartedTab">
+            <ScrollViewer Style="{StaticResource Page}">
+                <StackPanel>
+                    <StackPanel Style="{StaticResource Section}">
+                        <TextBlock Style="{StaticResource Heading}" Text="About you" />
+                        <TextBlock Style="{StaticResource Label}" Text="Your name" />
+                        <TextBox Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Style="{StaticResource Label}" Text="Your role" />
+                        <TextBox Text="{Binding UserRole, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Style="{StaticResource Label}" Text="Company" />
+                        <TextBox Text="{Binding Company, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Style="{StaticResource Label}" Text="How answers should be pitched" />
+                        <TextBox Text="{Binding AboutYou, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap"
+                                 MinHeight="64" VerticalContentAlignment="Top" />
+                    </StackPanel>
+
+                    <StackPanel Style="{StaticResource Section}">
+                        <TextBlock Style="{StaticResource Heading}" Text="AI" />
+                        <TextBlock x:Name="AiAbout" Style="{StaticResource Hint}" Margin="0,0,0,8" />
+                        <DockPanel>
+                            <Button x:Name="AiDownloadButton" DockPanel.Dock="Right" Content="Download" Click="OnDownloadAi" />
+                            <TextBlock x:Name="AiStatus" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
+                        </DockPanel>
+                        <ProgressBar x:Name="AiProgress" Height="4" Margin="0,8,0,0" Maximum="1" Visibility="Collapsed" />
+                    </StackPanel>
+
+                    <StackPanel Style="{StaticResource Section}">
+                        <TextBlock Style="{StaticResource Heading}" Text="Speech model" />
+                        <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,8"
+                                   Text="Speech is turned into text on this computer by Whisper. Audio is never sent anywhere; only text goes to the AI." />
+                        <DockPanel>
+                            <Button x:Name="DownloadButton" DockPanel.Dock="Right" Content="Download speech model" Click="OnDownload" />
+                            <TextBlock x:Name="SpeechStatus" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
+                        </DockPanel>
+                        <ProgressBar x:Name="SpeechProgress" Height="4" Margin="0,8,0,0" Maximum="1" Visibility="Collapsed" />
+                    </StackPanel>
+
+                    <StackPanel Style="{StaticResource Section}">
+                        <TextBlock Style="{StaticResource Heading}" Text="Where to find Undertone" />
+                        <TextBlock x:Name="WhereText" TextWrapping="Wrap" />
+                        <CheckBox x:Name="StartWithWindowsBox" Content="Start Undertone when I sign in to Windows" Margin="0,10,0,0"
+                                  Checked="OnStartWithWindows" Unchecked="OnStartWithWindows" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+
+        <!-- AI -->
+        <TabItem Header="AI">
+            <ScrollViewer Style="{StaticResource Page}">
+                <StackPanel>
+                    <StackPanel Style="{StaticResource Section}">
+                        <TextBlock Style="{StaticResource Heading}" Text="Which AI" />
+                        <ComboBox SelectedValue="{Binding Provider}" SelectedValuePath="Tag">
+                            <ComboBoxItem Content="Undertone's own model, on this computer" Tag="{x:Static core:AIProvider.BuiltIn}" />
+                            <ComboBoxItem Content="Claude (best answers, needs an API key)" Tag="{x:Static core:AIProvider.Claude}" />
+                            <ComboBoxItem Content="Your own model server (Ollama, LM Studio, vLLM…)" Tag="{x:Static core:AIProvider.Local}" />
+                        </ComboBox>
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="Undertone's own model needs no account or key, and nothing leaves this computer. Claude gives the best answers. Your own server can run a bigger model on another computer, such as an NVIDIA workstation." />
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <Button x:Name="TestButton" Style="{StaticResource PrimaryButton}" Content="Test it" Click="OnTest" />
+                        </StackPanel>
+                        <TextBlock x:Name="TestResult" Style="{StaticResource Hint}" Margin="0,8,0,0" />
+                    </StackPanel>
+
+                    <StackPanel x:Name="BuiltInSection" Style="{StaticResource Section}">
+                        <TextBlock Style="{StaticResource Heading}" Text="Undertone's own model" />
+                        <ComboBox x:Name="BuiltInModelBox" SelectedValue="{Binding BuiltInModel}" SelectedValuePath="Id">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock><Run Text="{Binding Name, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding SizeText, Mode=OneWay}" /></TextBlock>
+                                        <TextBlock Text="{Binding About}" FontSize="11" Opacity="0.7" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <DockPanel Margin="0,10,0,0">
+                            <Button x:Name="BuiltInDownloadButton" DockPanel.Dock="Right" Content="Download" Click="OnDownloadAi" />
+                            <TextBlock x:Name="BuiltInStatus" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
+                        </DockPanel>
+                        <ProgressBar x:Name="BuiltInProgress" Height="4" Margin="0,8,0,0" Maximum="1" Visibility="Collapsed" />
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="It uses the graphics chip when it can. It reads the company context once, before your next meeting, and keeps that reading, so meetings start straight away. On a laptop without a strong graphics card that reading takes a few minutes and answers take up to a minute; Claude answers in seconds. It is closed after 15 minutes unused, to give its memory back." />
+                    </StackPanel>
+
+                    <StackPanel x:Name="ClaudeSections">
+                        <StackPanel Style="{StaticResource Section}">
+                            <TextBlock Style="{StaticResource Heading}" Text="Claude API key" />
+                            <DockPanel x:Name="KeySavedRow">
+                                <Button DockPanel.Dock="Right" Content="Remove" Click="OnRemoveKey" />
+                                <TextBlock x:Name="KeySavedText" VerticalAlignment="Center" TextWrapping="Wrap" />
+                            </DockPanel>
+                            <DockPanel Margin="0,8,0,0">
+                                <Button DockPanel.Dock="Right" Content="Save" Margin="8,0,0,0" Click="OnSaveKey" />
+                                <PasswordBox x:Name="KeyBox" />
+                            </DockPanel>
+                            <TextBlock Style="{StaticResource Hint}"
+                                       Text="Make a key in the Claude Console under Settings, API keys. Usage is billed to that account." />
+                            <Button Style="{StaticResource LinkButton}" Content="Open the Claude Console" Margin="0,6,0,0" HorizontalAlignment="Left"
+                                    Click="OnOpenConsole" />
+                        </StackPanel>
+                        <StackPanel Style="{StaticResource Section}">
+                            <TextBlock Style="{StaticResource Heading}" Text="Live answers" />
+                            <TextBlock Style="{StaticResource Label}" Text="Model" />
+                            <ComboBox IsEditable="True" Text="{Binding AnswerModel, UpdateSourceTrigger=PropertyChanged}" ItemsSource="{x:Static Member=views:SettingsWindow.ClaudeModels}" />
+                            <TextBlock Style="{StaticResource Label}" Text="Effort" />
+                            <ComboBox SelectedItem="{Binding AnswerEffort}" ItemsSource="{x:Static Member=views:SettingsWindow.Efforts}" />
+                            <CheckBox Content="Fast mode (Claude Opus 5.5: about 2.5 times faster, twice the price)" IsChecked="{Binding FastAnswers}" />
+                            <TextBlock Style="{StaticResource Hint}"
+                                       Text="Low effort keeps answers quick. Your company context is cached by Claude at the start of each meeting, so each answer only pays in full for the last few minutes of transcript." />
+                        </StackPanel>
+                        <StackPanel Style="{StaticResource Section}">
+                            <TextBlock Style="{StaticResource Heading}" Text="Explaining words" />
+                            <TextBlock Style="{StaticResource Label}" Text="Model" />
+                            <ComboBox IsEditable="True" Text="{Binding ExplainModel, UpdateSourceTrigger=PropertyChanged}" ItemsSource="{x:Static Member=views:SettingsWindow.ClaudeModels}" />
+                            <TextBlock Style="{StaticResource Hint}"
+                                       Text="Runs about every 20 seconds while people talk, so a fast, low-cost model suits it. Words in your glossary files are explained at once, with no AI call." />
+                        </StackPanel>
+                        <StackPanel Style="{StaticResource Section}">
+                            <TextBlock Style="{StaticResource Heading}" Text="Notes and action plan" />
+                            <TextBlock Style="{StaticResource Label}" Text="Model" />
+                            <ComboBox IsEditable="True" Text="{Binding NotesModel, UpdateSourceTrigger=PropertyChanged}" ItemsSource="{x:Static Member=views:SettingsWindow.ClaudeModels}" />
+                            <TextBlock Style="{StaticResource Label}" Text="Effort" />
+                            <ComboBox SelectedItem="{Binding NotesEffort}" ItemsSource="{x:Static Member=views:SettingsWindow.Efforts}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel x:Name="LocalSection" Style="{StaticResource Section}">
+                        <TextBlock Style="{StaticResource Heading}" Text="Local model" />
+                        <TextBlock Style="{StaticResource Label}" Text="Server address" />
+                        <TextBox Text="{Binding LocalBaseUrl, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Style="{StaticResource Label}" Text="Model name" />
+                        <TextBox Text="{Binding LocalModel, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Style="{StaticResource Label}" x:Name="LocalKeyLabel" Text="API key, if the server needs one" />
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="Save" Margin="8,0,0,0" Click="OnSaveLocalKey" />
+                            <PasswordBox x:Name="LocalKeyBox" />
+                        </DockPanel>
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="Any server that speaks the OpenAI chat format works: Ollama (http://localhost:11434/v1), LM Studio (http://localhost:1234/v1), llama.cpp or vLLM. Small models have small context windows, so only the most relevant parts of your context files are sent." />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+
+        <!-- Meetings -->
+        <TabItem Header="Meetings">
+            <ScrollViewer Style="{StaticResource Page}">
+                <StackPanel>
+                    <StackPanel Style="{StaticResource Section}">
+                        <TextBlock Style="{StaticResource Heading}" Text="Recording" />
+                        <TextBlock Style="{StaticResource Label}" Text="The shortcut starts" />
+                        <ComboBox SelectedValue="{Binding LastMode}" SelectedValuePath="Tag">
+                            <ComboBoxItem Content="An online meeting (your microphone and the call's sound)" Tag="{x:Static core:MeetingMode.Online}" />
+                            <ComboBoxItem Content="An in-person meeting (the microphone hears the room)" Tag="{x:Static core:MeetingMode.InPerson}" />
+                        </ComboBox>
+                        <TextBlock Style="{StaticResource Label}" Text="Microphone" />
+                        <ComboBox x:Name="MicrophoneBox" SelectedValue="{Binding MicrophoneId}" SelectedValuePath="Id" DisplayMemberPath="Name" />
+                        <TextBlock Style="{StaticResource Label}" Text="Speech model" />
+                        <ComboBox x:Name="SpeechModelBox" SelectedValue="{Binding SpeechModel}" SelectedValuePath="Id">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock><Run Text="{Binding Name, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding SizeText, Mode=OneWay}" /></TextBlock>
+                                        <TextBlock Text="{Binding About}" FontSize="11" Opacity="0.7" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Style="{StaticResource Label}" Text="Language spoken (for the many-languages model)" />
+                        <ComboBox x:Name="LanguageBox" SelectedValue="{Binding LocaleIdentifier}" SelectedValuePath="Key" DisplayMemberPath="Value" />
+                        <CheckBox Content="Remind me to tell people I am recording" IsChecked="{Binding ReminderToTellPeople}" />
+                        <CheckBox Content="Keep a copy of the audio with each meeting" IsChecked="{Binding SaveAudio}" />
+                    </StackPanel>
+
+                    <StackPanel Style="{StaticResource Section}">
+                        <TextBlock Style="{StaticResource Heading}" Text="During the meeting" />
+                        <CheckBox Content="Answer questions automatically" IsChecked="{Binding AutoAnswer}" />
+                        <CheckBox Content="Explain words I may not know" IsChecked="{Binding Explainers}" />
+                        <CheckBox Content="Tell speakers apart by their voices" IsChecked="{Binding SeparateVoices}" />
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="Labels other people as Speaker 1, Speaker 2 and so on, from the pitch and tone of each voice, on this computer. In online meetings your microphone is always you. On recorded test meetings about 9 in 10 phrases got the right label; short replies and similar voices are the hardest." />
+                        <CheckBox Content="Open the live panel when recording starts" IsChecked="{Binding OpenPanelOnStart}" />
+                        <CheckBox Content="Hide the pill and panel from screen sharing" IsChecked="{Binding HideFromScreenSharing}" />
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="Most sharing apps leave hidden windows out of what they show, but not all do. Check once with a test call before relying on it." />
+                    </StackPanel>
+
+                    <StackPanel Style="{StaticResource Section}">
+                        <TextBlock Style="{StaticResource Heading}" Text="Speakers instead of headphones" />
+                        <CheckBox Content="Ignore my microphone when it picks up the call's sound" IsChecked="{Binding EchoFilter}" />
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="With headphones, the other people are never heard by your microphone and this can stay as it is." />
+                    </StackPanel>
+
+                    <StackPanel Style="{StaticResource Section}">
+                        <TextBlock Style="{StaticResource Heading}" Text="Where meetings are saved" />
+                        <TextBlock x:Name="MeetingsFolderText" TextWrapping="Wrap" />
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Button Content="Change…" Click="OnChangeMeetingsFolder" />
+                            <Button Content="Default" Margin="8,0,0,0" Click="OnDefaultMeetingsFolder" />
+                            <Button Content="Open" Margin="8,0,0,0" Click="OnOpenMeetingsFolder" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+
+        <!-- Context -->
+        <TabItem Header="Context">
+            <ScrollViewer Style="{StaticResource Page}">
+                <StackPanel>
+                    <StackPanel Style="{StaticResource Section}">
+                        <TextBlock Style="{StaticResource Heading}" Text="Company context" />
+                        <TextBlock TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"
+                                   Text="Put anything the app should know in this folder: notes about the company, its products, people, projects and documents. Markdown, text, PDF and Word files are read. A file with &quot;glossary&quot; in its name (or a Glossary section) explains words the moment they are said." />
+                        <TextBlock x:Name="ContextFolderText" TextWrapping="Wrap" Margin="0,12,0,0" />
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Button Content="Change…" Click="OnChangeContextFolder" />
+                            <Button Content="Default" Margin="8,0,0,0" Click="OnDefaultContextFolder" />
+                            <Button Content="Open" Margin="8,0,0,0" Click="OnOpenContextFolder" />
+                            <Button Content="Reload" Margin="8,0,0,0" Click="OnReloadContext" />
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Section}">
+                        <TextBlock Style="{StaticResource Heading}" Text="Undertone's own section" />
+                        <TextBlock TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"
+                                   Text="After each meeting, Undertone adds its notes to the Undertone\Meetings folder inside the context folder, one file per meeting, and the AI draws on them when a question is about an earlier meeting. Point the context folder at your company's shared context (a synced team folder, for example) and every AI tool that reads it sees the same meeting history." />
+                        <CheckBox Content="Add each meeting's notes to the company context" IsChecked="{Binding AddMeetingsToContext}" />
+                        <CheckBox x:Name="TranscriptsBox" Content="Include the full transcript" IsChecked="{Binding AddTranscriptsToContext}" Margin="24,6,0,0" />
+                        <TextBlock x:Name="JournalSummary" Style="{StaticResource Hint}" />
+                    </StackPanel>
+                    <StackPanel Style="{StaticResource Section}">
+                        <TextBlock Style="{StaticResource Heading}" Text="Files" />
+                        <TextBlock x:Name="ContextSummary" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" />
+                        <ItemsControl x:Name="ContextFiles" Margin="0,8,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,3,0,3">
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Tokens}" Foreground="{StaticResource FaintBrush}" FontSize="12" />
+                                        <TextBlock Text="{Binding Path}" TextTrimming="CharacterEllipsis" Margin="0,0,12,0" />
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                            <Button Content="Add the starter files" Click="OnStarterFiles" />
+                            <TextBlock x:Name="StarterResult" VerticalAlignment="Center" Margin="12,0,0,0" Foreground="{StaticResource MutedBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+
+        <!-- Shortcuts -->
+        <TabItem Header="Shortcuts" x:Name="ShortcutsTab">
+            <ScrollViewer Style="{StaticResource Page}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Heading}" Text="Shortcuts" />
+                    <TextBlock TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"
+                               Text="These work from any app, even in full-screen calls. Click a shortcut, then press the new keys (Esc cancels). Use Ctrl, Alt or the Windows key with a letter or number." />
+                    <ItemsControl x:Name="ShortcutRows" Margin="0,14,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="0,6,0,6">
+                                    <Button DockPanel.Dock="Right" Content="Reset" Margin="8,0,0,0" Tag="{Binding Action}" Click="OnResetShortcut" />
+                                    <Button DockPanel.Dock="Right" MinWidth="150" Content="{Binding Keys}" Tag="{Binding Action}" Click="OnRecordShortcut" />
+                                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                                </DockPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock x:Name="ShortcutProblem" Style="{StaticResource Hint}" Foreground="{StaticResource WarningBrush}" Margin="0,10,0,0" />
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+</Window>

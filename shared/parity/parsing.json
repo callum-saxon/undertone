@@ -1,0 +1,147 @@
+{
+  "answer.0" : {
+    "check" : "Confirm the date with Tom.",
+    "points" : [
+      "The study has 40 patients",
+      "Data from Q1"
+    ],
+    "say" : "We expect results in March."
+  },
+  "answer.1" : {
+    "check" : null,
+    "points" : [
+
+    ],
+    "say" : "We expect results in March. That is the plan."
+  },
+  "answer.2" : {
+    "check" : null,
+    "points" : [
+      "point one continues here",
+      "point two"
+    ],
+    "say" : "lower case works"
+  },
+  "answer.3" : {
+    "check" : null,
+    "points" : [
+      "Only points",
+      "Two of them"
+    ],
+    "say" : ""
+  },
+  "answer.4" : {
+    "check" : null,
+    "points" : [
+
+    ],
+    "say" : ""
+  },
+  "explainer.0" : [
+    {
+      "companyLink" : "Used in the data.",
+      "plainEnglish" : "A way to tell which bacteria are present.",
+      "term" : "16S"
+    }
+  ],
+  "explainer.1" : [
+    {
+      "companyLink" : "",
+      "plainEnglish" : "A drug with a payload.",
+      "term" : "ADC"
+    }
+  ],
+  "explainer.2" : [
+
+  ],
+  "explainer.3" : [
+
+  ],
+  "explainer.4" : [
+    {
+      "companyLink" : "",
+      "plainEnglish" : "Quote \" and brace {",
+      "term" : "Brace } in text"
+    }
+  ],
+  "explainer.5" : [
+    {
+      "companyLink" : "",
+      "plainEnglish" : "Found after a broken start.",
+      "term" : "Second"
+    }
+  ],
+  "markdown.blocks" : [
+    {
+      "level" : 1,
+      "text" : "Pipeline review",
+      "type" : "heading"
+    },
+    {
+      "level" : 2,
+      "text" : "Summary",
+      "type" : "heading"
+    },
+    {
+      "indent" : 0,
+      "text" : "First point with **bold**",
+      "type" : "bullet"
+    },
+    {
+      "indent" : 1,
+      "text" : "Nested point",
+      "type" : "bullet"
+    },
+    {
+      "done" : false,
+      "indent" : 0,
+      "text" : "**Me**: send the deck (by Friday)",
+      "type" : "task"
+    },
+    {
+      "done" : true,
+      "indent" : 0,
+      "text" : "Done item",
+      "type" : "task"
+    },
+    {
+      "number" : "1",
+      "text" : "Numbered one",
+      "type" : "numbered"
+    },
+    {
+      "number" : "12",
+      "text" : "Numbered twelve",
+      "type" : "numbered"
+    },
+    {
+      "text" : "Plain paragraph line one line two.",
+      "type" : "paragraph"
+    },
+    {
+      "type" : "rule"
+    },
+    {
+      "text" : "####### Not a heading # 2.5 is a number, not a list",
+      "type" : "paragraph"
+    }
+  ],
+  "markdown.stripInline" : "Bold and under and code and *single*",
+  "naming.folder.titled" : "2026-12-16 10.15 Pipeline Q1 Q2 review",
+  "naming.folder.untitled" : "2026-12-16 10.15 Meeting",
+  "naming.sanitize" : [
+    "A very long title",
+    "Meeting",
+    "Café review draft",
+    "word word word word word word word word word word word word"
+  ],
+  "naming.title" : "Pipeline review",
+  "naming.title.none" : null,
+  "visible" : [
+    "SAY: Hello",
+    "",
+    "Answer",
+    "plain",
+    "OneTwo"
+  ]
+}

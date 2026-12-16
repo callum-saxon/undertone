@@ -1,0 +1,207 @@
+name: Windows
+
+on:
+  pull_request:
+    paths: ["windows/**", "shared/**", "context/**", "VERSION", ".github/workflows/windows.yml"]
+  push:
+    branches: [main]
+    paths: ["windows/**", "shared/**", "context/**", "VERSION", ".github/workflows/windows.yml"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+# A newer push cancels an older run of the same branch.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  # The small models used by the tests (tiny Whisper 78 MB, voice model 27 MB,
+  # a 1 MB test language model), kept between runs.
+  UNDERTONE_MODEL_CACHE: ${{ github.workspace }}/.models
+  # The llama.cpp release that runs Undertone's own model, shipped in the app.
+  LLAMA_CPP_TAG: b13358
+
+jobs:
+  tests:
+    name: Tests (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/cache@v4
+        with:
+          path: .models
+          key: test-models-v2
+      - name: Get llama.cpp's server, to test Undertone's own model
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name=$(gh api "repos/ggml-org/llama.cpp/releases/tags/$LLAMA_CPP_TAG" --jq '.assets[].name' | grep -E 'bin-ubuntu-x64\.(zip|tar\.gz)$' | head -1)
+          echo "Using $name"
+          gh release download "$LLAMA_CPP_TAG" -R ggml-org/llama.cpp -p "$name" -D "$RUNNER_TEMP"
+          mkdir -p "$RUNNER_TEMP/llama"
+          case "$name" in
+            *.zip) unzip -q "$RUNNER_TEMP/$name" -d "$RUNNER_TEMP/llama" ;;
+            *) tar -xzf "$RUNNER_TEMP/$name" -C "$RUNNER_TEMP/llama" ;;
+          esac
+          server=$(find "$RUNNER_TEMP/llama" -name llama-server -type f | head -1)
+          chmod +x "$server"
+          echo "UNDERTONE_LLAMA_SERVER=$server" >> "$GITHUB_ENV"
+      - name: Run tests (shared checks with the Mac app, AI client, own model, speech, voices, meetings)
+        run: dotnet test windows/tests/Undertone.Tests -c Release
+
+  app:
+    name: Windows app (build, self-test, package)
+    runs-on: windows-2025
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/cache@v4
+        with:
+          path: .models
+          key: test-models-v2
+
+      - name: Build everything (warnings count as errors)
+        run: dotnet build windows/Undertone.slnx -c Release
+
+      - name: Package for Intel/AMD (x64) and Arm (arm64) PCs, with llama.cpp for the built-in AI
+        id: package
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Get-Content VERSION).Trim()
+          $release = gh api "repos/ggml-org/llama.cpp/releases/tags/$env:LLAMA_CPP_TAG" | ConvertFrom-Json
+          foreach ($arch in 'x64', 'arm64') {
+            $out = "windows/dist/Undertone-$arch"
+            dotnet publish windows/src/Undertone -c Release -r "win-$arch" --self-contained -p:DebugType=none -o $out
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            # llama.cpp's Vulkan build uses the graphics card on any vendor and falls back to the processor.
+            $name = "llama-$env:LLAMA_CPP_TAG-bin-win-vulkan-$arch.zip"
+            $asset = $release.assets | Where-Object name -eq $name
+            if (-not $asset) { throw "$name is not in llama.cpp release $env:LLAMA_CPP_TAG" }
+            $zip = Join-Path $env:RUNNER_TEMP $name
+            Invoke-WebRequest $asset.browser_download_url -OutFile $zip
+            $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+            if ($asset.digest -and $asset.digest -ne "sha256:$hash") { throw "$name does not match its published checksum" }
+            Write-Host "$name sha256:$hash"
+            $unpacked = Join-Path $env:RUNNER_TEMP "llama-$arch"
+            Expand-Archive $zip -DestinationPath $unpacked -Force
+            $server = Get-ChildItem $unpacked -Recurse -Filter llama-server.exe | Select-Object -First 1
+            if (-not $server) { throw "llama-server.exe is not in $name" }
+            New-Item -ItemType Directory -Force "$out/llama" | Out-Null
+            # The server and the libraries beside it, without the other command-line tools.
+            Get-ChildItem $server.DirectoryName -File | Where-Object { $_.Extension -eq '.dll' -or $_.Name -in 'llama-server.exe', 'LICENSE' } |
+              Copy-Item -Destination "$out/llama"
+            Copy-Item THIRD-PARTY-NOTICES.md $out
+            Compress-Archive -Path "$out/*" -DestinationPath "windows/dist/Undertone-Windows-$arch-$version.zip"
+          }
+          Get-ChildItem windows/dist/*.zip | Format-Table Name, Length
+
+      - name: Get the small models for the self-tests
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force $env:UNDERTONE_MODEL_CACHE | Out-Null
+          $models = @{
+            'ggml-tiny.en.bin' = 'https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.en.bin'
+            'wespeaker_en_voxceleb_resnet34_LM.onnx' = 'https://huggingface.co/csukuangfj/speaker-embedding-models/resolve/main/wespeaker_en_voxceleb_resnet34_LM.onnx'
+            'stories260K.gguf' = 'https://huggingface.co/ggml-org/models/resolve/main/tinyllamas/stories260K.gguf'
+          }
+          foreach ($file in $models.Keys) {
+            $path = Join-Path $env:UNDERTONE_MODEL_CACHE $file
+            if (-not (Test-Path $path)) { Invoke-WebRequest $models[$file] -OutFile $path }
+          }
+
+      - name: Self-test (files, settings, key storage, shortcuts, audio, speech engine, model server, windows)
+        shell: pwsh
+        run: |
+          $exe = Resolve-Path windows/dist/Undertone-x64/Undertone.exe
+          $model = Join-Path $env:UNDERTONE_MODEL_CACHE 'ggml-tiny.en.bin'
+          $p = Start-Process $exe -ArgumentList "--self-test --model `"$model`" --report `"$pwd\self-test.txt`"" -Wait -PassThru
+          Get-Content self-test.txt
+          exit $p.ExitCode
+
+      - name: Speech self-test (recordings played through a real meeting)
+        shell: pwsh
+        run: |
+          $exe = Resolve-Path windows/dist/Undertone-x64/Undertone.exe
+          $model = Join-Path $env:UNDERTONE_MODEL_CACHE 'ggml-tiny.en.bin'
+          # A sentence spoken by Windows' own voice.
+          powershell -NoProfile -Command "Add-Type -AssemblyName System.Speech; `$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; `$s.SetOutputToWaveFile('$pwd\spoken.wav'); `$s.Speak('Alex, when is the product launch planned? We need the date for the budget.'); `$s.Dispose()"
+          $failed = 0
+          $tests = @(
+            # Played in real time, so a pause can split a sentence between two phrases: expect pieces that survive that.
+            @{ Wav = "$pwd\shared\test-audio\jfk.wav"; Expect = 'my fellow americans,your country can do for you,what you can do,for your country' },
+            @{ Wav = "$pwd\spoken.wav"; Expect = 'when is the,product launch,date for the budget' }
+          )
+          $voices = Join-Path $env:UNDERTONE_MODEL_CACHE 'wespeaker_en_voxceleb_resnet34_LM.onnx'
+          foreach ($t in $tests) {
+            $p = Start-Process $exe -ArgumentList "--self-test-speech `"$($t.Wav)`" --expect `"$($t.Expect)`" --model `"$model`" --voice-model `"$voices`" --report `"$pwd\speech.txt`"" -Wait -PassThru
+            Get-Content speech.txt
+            Get-Content speech.txt | Add-Content speech-tests.txt
+            if ($p.ExitCode) { $failed = 1 }
+          }
+          exit $failed
+
+      - name: Built-in AI self-test (the shipped llama.cpp server, run with a tiny model)
+        shell: pwsh
+        run: |
+          $model = Join-Path $env:UNDERTONE_MODEL_CACHE 'stories260K.gguf'
+          $failed = 0
+          foreach ($arch in 'x64') {
+            $exe = Resolve-Path "windows/dist/Undertone-$arch/Undertone.exe"
+            $p = Start-Process $exe -ArgumentList "--self-test-ai --model `"$model`" --report `"$pwd\ai.txt`"" -Wait -PassThru
+            Get-Content ai.txt
+            Get-Content ai.txt | Add-Content ai-tests.txt
+            if ($p.ExitCode) { $failed = 1 }
+          }
+          exit $failed
+
+      # Runs even if a check above failed, so the pictures are there to look at.
+      - name: Screenshots of every window
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          $exe = Resolve-Path windows/dist/Undertone-x64/Undertone.exe
+          $p = Start-Process $exe -ArgumentList "--self-test-ui `"$pwd\screenshots`" --report `"$pwd\screenshots\report.txt`"" -Wait -PassThru
+          Get-Content screenshots/report.txt
+          exit $p.ExitCode
+
+      - name: Keep the checks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Undertone-Windows-checks
+          path: |
+            self-test.txt
+            speech-tests.txt
+            ai-tests.txt
+            screenshots/
+          retention-days: 14
+
+      - name: Keep the app as a download
+        uses: actions/upload-artifact@v4
+        with:
+          name: Undertone-Windows
+          path: windows/dist/*.zip
+          retention-days: 30
+
+      - name: Publish to the release (main branch and version tags)
+        if: github.event_name == 'push'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/release.sh windows/dist/*.zip

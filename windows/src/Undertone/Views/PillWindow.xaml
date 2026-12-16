@@ -1,0 +1,24 @@
+<Window x:Class="Undertone.Desktop.Views.PillWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:Undertone.Desktop.Views"
+        Title="Undertone" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize" ShowActivated="False"
+        SizeToContent="WidthAndHeight" FontFamily="{StaticResource TextFont}">
+    <!-- The small floating bar shown while recording, like a dictation pill. Drag it anywhere. -->
+    <Border x:Name="Shell" Height="44" CornerRadius="22" Background="{StaticResource PillBrush}"
+            BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="16,0,7,0"
+            MouseLeftButtonDown="OnDrag">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Ellipse x:Name="Dot" Width="9" Height="9" Fill="{StaticResource FaintBrush}" VerticalAlignment="Center" />
+            <TextBlock x:Name="Status" Margin="10,0,10,0" MinWidth="44" Text="Starting…" FontSize="13" FontWeight="Medium"
+                       Foreground="{StaticResource InkBrush}" VerticalAlignment="Center" Typography.NumeralAlignment="Tabular" />
+            <views:LevelBars x:Name="MicLevel" VerticalAlignment="Center" ToolTip="Your microphone" />
+            <views:LevelBars x:Name="CallLevel" Margin="6,0,0,0" VerticalAlignment="Center" ToolTip="The call's sound" />
+            <Rectangle Width="1" Height="18" Margin="10,0,4,0" Fill="{StaticResource LineBrush}" />
+            <Button x:Name="AnswerButton" Style="{StaticResource IconButton}" Content="&#xE8BD;" Click="OnAnswer" />
+            <Button x:Name="PanelButton" Style="{StaticResource IconButton}" Content="&#xE8A0;" Click="OnPanel" />
+            <Button x:Name="StopButton" Style="{StaticResource IconButton}" Content="&#xE71A;" Click="OnStop" Foreground="{StaticResource RecordingBrush}" />
+        </StackPanel>
+    </Border>
+</Window>

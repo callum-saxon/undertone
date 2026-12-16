@@ -1,0 +1,10 @@
+# Keep line endings the same on every computer, so the context files and the
+# shared test files read byte-for-byte alike on Mac and Windows.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.icns binary
+*.ico binary
+*.png binary
+*.wav binary
+*.zip binary

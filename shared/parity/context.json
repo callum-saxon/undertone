@@ -1,0 +1,133 @@
+{
+  "frontMatter" : [
+    "Body text",
+    "---\r\ntitle: y\r\n---\r\nBody",
+    "---\nno end",
+    "Plain --- text"
+  ],
+  "journal.fullTextSame" : true,
+  "journal.isJournal" : [
+    true,
+    true,
+    false,
+    false,
+    false
+  ],
+  "journal.journal" : [
+    "Undertone/Meetings/2026-12-01 10.00 Japan plan.md",
+    "Undertone/Meetings/2026-12-02 09.00 Hiring.md"
+  ],
+  "journal.journalCharacters" : 239,
+  "journal.notes" : [
+    "notes/company.md",
+    "notes/glossary.md",
+    "people.md"
+  ],
+  "journal.onlyIsEmpty" : true,
+  "journal.text.match" : "<document path=\"Undertone/Meetings/2026-12-01 10.00 Japan plan.md (part 1)\">\n# Japan plan (Tuesday 1 December 2026, 10:00)\n\n## Decisions\n- The bridging study budget is two million pounds.\n\n## Transcript\n\n**Speaker 1** [0:05]\nWe agreed the budget for the bridging study.\n</document>",
+  "journal.text.noMatch" : "",
+  "journal.text.small" : "<document path=\"Undertone/Meetings/2026-12-02 09.00 Hiring.md (part 1)\">\n# Hiring\n\nMo wants two more engineers by March.\n</document>",
+  "journal.text.stopWords" : "",
+  "journal.totalCharacters" : 930,
+  "small.chunks" : [
+    {
+      "index" : 0,
+      "path" : "notes/company.md",
+      "text" : "# Acme\n\nAcme runs clinical trials for new medicines."
+    },
+    {
+      "index" : 1,
+      "path" : "notes/company.md",
+      "text" : "The bridging study for the Japan programme is planned for next spring."
+    },
+    {
+      "index" : 2,
+      "path" : "notes/company.md",
+      "text" : "## Terms\n- **NPS:** net promoter score."
+    },
+    {
+      "index" : 0,
+      "path" : "notes/glossary.md",
+      "text" : "# Glossary, in plain words\n- **Gut microbiome:** the bacteria living in the gut.\n- **Antibody-drug conjugate (ADC)** - an antibody that carries a toxic payload to a cancer cell.\n- **Payload / linker:** the poison an ADC carries, and the joint that holds it on.\n- **Phase 1, 2, 3:** the stages of human trials.\n- **16S rRNA sequencing (16S)** – reading one gene to tell which bacteria are present.\n- Bridging study: the extra study a regulator asks for in a new region.\n- **Bacterium / bacteria:** a single-celled living thing.\n* Assay: a lab test that measures something.\nNot an entry: just a sentence.\n## Notes\n- **Not a term:** bold words outside a glossary section are ignored."
+    },
+    {
+      "index" : 0,
+      "path" : "people.md",
+      "text" : "Priya is the CTO. Tom runs operations."
+    },
+    {
+      "index" : 1,
+      "path" : "people.md",
+      "text" : "Alex joins in January as a software engineer."
+    }
+  ],
+  "small.paths" : [
+    "notes/company.md",
+    "notes/glossary.md",
+    "people.md"
+  ],
+  "small.ranked.noQuery" : [
+    "notes/company.md#0",
+    "notes/company.md#1",
+    "notes/company.md#2",
+    "notes/glossary.md#0",
+    "people.md#0",
+    "people.md#1"
+  ],
+  "small.relevant" : "<document path=\"notes/company.md (part 1)\">\n# Acme\n\nAcme runs clinical trials for new medicines.\n\nThe bridging study for the Japan programme is planned for next spring.\n\n## Terms\n- **NPS:** net promoter score.\n</document>",
+  "starter.chunkCount" : 11,
+  "starter.estimatedTokens" : 2578,
+  "starter.fullText" : "<document path=\"about-me.md\">\n# About me\n\nUndertone reads this with every question. Fill in what helps, and delete what does not apply.\n\n- Name:\n- Role and team:\n- What I know well (do not explain these to me):\n- What I do not know well (explain these in everyday words, with the technical term second):\n- What I am likely to be asked about in meetings:\n- How I like answers: short enough to say out loud, honest when something is not known, and never with made-up numbers.\n</document>\n\n<document path=\"company.md\">\n# Company notes\n\nReplace the notes under each heading with facts about your company, or point Undertone at the folder where your company already keeps its shared notes (Settings, under Context). Short, factual notes work best: the AI answers only from what it finds here, in earlier meetings and in the conversation.\n\n## What we do\n(One or two sentences anyone could repeat.)\n\n## Products and services\n(Names, what each does, who it is for, prices if people ask.)\n\n## Customers and partners\n(Who they are and what we do with them.)\n\n## People and who owns what\n(Names, roles, and who to ask about what.)\n\n## Current projects and dates\n(What is under way, who leads it, the next milestone.)\n\n## Numbers people ask about\n(Team size, revenue band, key metrics, with the date each was true.)\n\n## Words we use\n(Internal names and abbreviations. Put them in a file with \"glossary\" in its name to get instant explanations.)\n</document>\n\n<document path=\"glossary-business-and-finance.md\">\n# Glossary: business and finance\n\n## Revenue and growth\n- **Annual recurring revenue (ARR):** the yearly value of subscriptions customers pay for again and again. The headline number for subscription businesses.\n- **Monthly recurring revenue (MRR):** the same, counted per month.\n- **Churn (churn rate):** the share of customers, or of revenue, lost in a period because people stop paying.\n- **Net revenue retention (NRR):** how much of last year's revenue from existing customers you still have, counting upgrades and losses. Over 100% means existing customers grow on their own.\n- **Customer acquisition cost (CAC):** what it costs in sales and marketing to win one new customer.\n- **Lifetime value (LTV, CLV):** the total a customer is expected to pay over the whole relationship. Often compared with CAC.\n- **Bookings:** the value of contracts signed in a period, whether or not the money has arrived.\n- **Sales pipeline:** the deals in progress, from first contact to signature, usually with a chance of closing for each.\n- **Upsell / cross-sell:** selling an existing customer more of the same (upsell) or a different product (cross-sell).\n- **Total addressable market (TAM):** everyone who could possibly buy the product, as a yearly sum of money.\n- **Go-to-market (GTM):** the plan for how a product reaches customers: who it is for, the price, and the sales and marketing channels.\n- **Year over year (YoY):** compared with the same period a year earlier.\n- **Quarter over quarter (QoQ):** compared with the previous three months.\n\n## Costs, profit and cash\n- **Gross margin:** what is left from revenue after the direct cost of delivering the product, as a percentage.\n- **EBITDA:** earnings before interest, taxes, depreciation and amortisation. A rough measure of operating profit.\n- **Profit and loss (P&L):** the statement of income minus costs over a period.\n- **Cash flow:** money actually coming in and going out, which can differ a lot from profit.\n- **Burn rate:** how much cash a company spends each month beyond what it earns.\n- **Runway:** how many months the cash lasts at the current burn rate.\n- **Capital expenditure (capex):** spending on things that last for years, such as equipment.\n- **Operating expenditure (opex):** day-to-day running costs, such as salaries and rent.\n- **Accounts receivable:** money customers owe for work already invoiced.\n- **Headcount:** the number of people employed.\n- **Full-time equivalent (FTE):** staff counted as full-time workers, so two half-time people make one FTE.\n\n## Funding and ownership\n- **Seed round:** the first sizeable investment in a young company.\n- **Series A / Series B:** later funding rounds, each usually larger and at a higher valuation.\n- **Valuation (pre-money, post-money):** what investors agree the company is worth, before or after their money goes in.\n- **Term sheet:** the short, mostly non-binding summary of an investment's terms, agreed before the legal documents.\n- **Dilution:** existing owners holding a smaller percentage after new shares are issued.\n- **Vesting:** earning shares or options over time; a \"cliff\" is the first date before which nothing is earned.\n- **Cap table (capitalisation table):** the list of who owns what share of the company.\n\n## Planning and measuring\n- **Key performance indicator (KPI):** a number chosen to show whether something is going well.\n- **Objectives and key results (OKR, OKRs):** goals (objectives) each with a few measurable results that show progress.\n- **Net promoter score (NPS):** how likely customers are to recommend you, from -100 to 100.\n- **RACI:** who is Responsible, Accountable, Consulted and Informed for a task.\n- **Due diligence:** the checks a buyer, investor or partner makes before a deal.\n\n## Contracts and compliance\n- **Statement of work (SOW):** the document that says exactly what will be delivered, by when and for how much.\n- **Master services agreement (MSA):** the general contract with a customer or supplier; individual pieces of work then follow under it.\n- **Non-disclosure agreement (NDA):** a promise to keep shared information confidential.\n- **Request for proposal (RFP):** a formal invitation for suppliers to bid for a piece of work.\n- **Service-level agreement (SLA):** promised standards, such as uptime or response time, often with refunds if they are missed.\n- **Proof of concept (POC):** a small trial to show something can work before committing to it.\n- **Procurement:** the buyer's process and team for approving purchases and suppliers.\n- **General Data Protection Regulation (GDPR):** the EU and UK law on handling personal data.\n- **SOC 2:** an independent audit of how a service provider protects customer data, often asked for by larger customers.\n- **ISO 27001:** an international standard for managing information security.\n</document>\n\n<document path=\"glossary-product-and-technology.md\">\n# Glossary: product and technology\n\n## Building products\n- **Minimum viable product (MVP):** the smallest version of a product that real users can try, built to learn quickly.\n- **Product-market fit:** when a product clearly meets a need that enough customers will pay for.\n- **Product roadmap:** the plan of what will be built and roughly when.\n- **Backlog:** the list of work waiting to be done, usually in priority order.\n- **Sprint:** a short, fixed period (often two weeks) in which a team finishes a planned set of work.\n- **Stand-up:** a short daily meeting where each person says what they did, will do and what blocks them.\n- **Retrospective (retro):** a meeting after a sprint or project to agree what to keep doing and what to change.\n- **Technical debt (tech debt):** shortcuts in software that save time now but make later changes slower.\n- **Split testing (AB testing):** showing two versions to different users to see which works better.\n- **Postmortem (post-incident review):** a write-up after something went wrong: what happened, why, and how to stop it happening again.\n\n## Software and infrastructure\n- **Application programming interface (API):** a defined way for one piece of software to ask another for data or actions.\n- **Software development kit (SDK):** ready-made code that makes an API easier to use from a given language.\n- **Software as a service (SaaS):** software used over the internet on a subscription, rather than installed and owned.\n- **On-premises (on-prem):** running on the customer's own computers rather than in the cloud.\n- **Continuous integration (CI):** automatically building and testing every change to the code.\n- **Continuous deployment:** automatically releasing changes once they pass their tests.\n- **Kubernetes (K8s):** software that runs and scales many small services across a group of servers.\n- **Infrastructure as code (IaC):** describing servers and networks in files, so they can be rebuilt exactly.\n- **Latency:** the delay before a response arrives.\n- **Uptime:** the share of time a service is working, such as 99.9%.\n- **Observability:** being able to see what a running system is doing, through logs, metrics and traces.\n- **Data warehouse:** a large database built for analysis and reporting rather than for running an app.\n- **ETL:** extract, transform and load: copying data out of one system, cleaning it, and loading it into another.\n- **Single sign-on (SSO):** logging in once to reach many work apps.\n- **Multi-factor authentication (MFA, 2FA):** a second check, such as a code on your phone, on top of a password.\n- **Encryption at rest:** data scrambled while stored, so a stolen disk is unreadable.\n\n## AI\n- **Large language model (LLM):** an AI trained on large amounts of text that can write and answer questions, such as Claude or Qwen.\n- **Context window:** how much text a model can take in at once, counted in tokens.\n- **Token:** the unit a language model reads and writes, roughly three quarters of a word.\n- **Inference:** running a trained model to get an answer, as opposed to training it.\n- **Fine-tuning:** training an existing model a little more on your own examples.\n- **Retrieval-augmented generation (RAG):** finding the relevant documents first and giving them to the model with the question, so answers rest on your own information.\n- **Embedding:** a list of numbers that captures what a piece of text means, so similar texts can be found.\n- **Vector database:** a database that finds items by similar meaning, using embeddings.\n- **Hallucination:** when an AI states something false with confidence.\n- **Open-weight model (open model):** a model whose trained weights are published, so anyone can run it on their own computer.\n- **Quantisation (quantization):** storing a model's numbers with fewer bits, so it is smaller and faster with a small loss of quality.\n- **Graphics processing unit (GPU):** the chip that runs AI models fastest.\n- **Model Context Protocol (MCP):** an open standard for connecting AI apps to tools and data sources.\n- **AI agent:** an AI that takes several steps on its own, using tools, to complete a task.\n</document>",
+  "starter.glossary.count" : 86,
+  "starter.glossary.first" : [
+    "Annual recurring revenue (ARR)",
+    "Monthly recurring revenue (MRR)",
+    "Churn (churn rate)",
+    "Net revenue retention (NRR)",
+    "Customer acquisition cost (CAC)",
+    "Lifetime value (LTV, CLV)",
+    "Bookings",
+    "Sales pipeline"
+  ],
+  "starter.glossary.matches" : [
+    "Annual recurring revenue (ARR)",
+    "Churn (churn rate)",
+    "Minimum viable product (MVP)",
+    "Statement of work (SOW)",
+    "Series A / Series B"
+  ],
+  "starter.paths" : [
+    "about-me.md",
+    "company.md",
+    "glossary-business-and-finance.md",
+    "glossary-product-and-technology.md"
+  ],
+  "starter.ranked.0" : [
+    "glossary-product-and-technology.md#0",
+    "glossary-business-and-finance.md#1",
+    "glossary-business-and-finance.md#2",
+    "glossary-product-and-technology.md#2",
+    "glossary-product-and-technology.md#1",
+    "about-me.md#0"
+  ],
+  "starter.ranked.1" : [
+    "glossary-business-and-finance.md#1",
+    "glossary-business-and-finance.md#2",
+    "glossary-business-and-finance.md#4",
+    "company.md#0",
+    "about-me.md#0",
+    "glossary-business-and-finance.md#0"
+  ],
+  "starter.ranked.2" : [
+    "about-me.md#0",
+    "company.md#0",
+    "glossary-business-and-finance.md#0",
+    "glossary-business-and-finance.md#1",
+    "glossary-business-and-finance.md#2",
+    "glossary-business-and-finance.md#3"
+  ],
+  "starter.relevant.0" : "<document path=\"glossary-business-and-finance.md (part 1)\">\n# Glossary: business and finance\n</document>\n\n<document path=\"glossary-business-and-finance.md (part 2)\">\n## Revenue and growth\n- **Annual recurring revenue (ARR):** the yearly value of subscriptions customers pay for again and again. The headline number for subscription businesses.\n- **Monthly recurring revenue (MRR):** the same, counted per month.\n- **Churn (churn rate):** the share of customers, or of revenue, lost in a period because people stop paying.\n- **Net revenue retention (NRR):** how much of last year's revenue from existing customers you still have, counting upgrades and losses. Over 100% means existing customers grow on their own.\n- **Customer acquisition cost (CAC):** what it costs in sales and marketing to win one new customer.\n- **Lifetime value (LTV, CLV):** the total a customer is expected to pay over the whole relationship. Often compared with CAC.\n- **Bookings:** the value of contracts signed in a period, whether or not the money has arrived.\n- **Sales pipeline:** the deals in progress, from first contact to signature, usually with a chance of closing for each.\n- **Upsell / cross-sell:** selling an existing customer more of the same (upsell) or a different product (cross-sell).\n- **Total addressable market (TAM):** everyone who could possibly buy the product, as a yearly sum of money.\n- **Go-to-market (GTM):** the plan for how a product reaches customers: who it is for, the price, and the sales and marketing channels.\n- **Year over year (YoY):** compared with the same period a year earlier.\n- **Quarter over quarter (QoQ):** compared with the previous three months.\n</document>\n\n<document path=\"glossary-product-and-technology.md (part 1)\">\n# Glossary: product and technology\n\n## Building products\n- **Minimum viable product (MVP):** the smallest version of a product that real users can try, built to learn quickly.\n- **Product-market fit:** when a product clearly meets a need that enough customers will pay for.\n- **Product roadmap:** the plan of what will be built and roughly when.\n- **Backlog:** the list of work waiting to be done, usually in priority order.\n- **Sprint:** a short, fixed period (often two weeks) in which a team finishes a planned set of work.\n- **Stand-up:** a short daily meeting where each person says what they did, will do and what blocks them.\n- **Retrospective (retro):** a meeting after a sprint or project to agree what to keep doing and what to change.\n- **Technical debt (tech debt):** shortcuts in software that save time now but make later changes slower.\n- **Split testing (AB testing):** showing two versions to different users to see which works better.\n- **Postmortem (post-incident review):** a write-up after something went wrong: what happened, why, and how to stop it happening again.\n</document>",
+  "starter.relevant.1" : "<document path=\"glossary-business-and-finance.md (part 1)\">\n# Glossary: business and finance\n</document>\n\n<document path=\"glossary-business-and-finance.md (part 2)\">\n## Revenue and growth\n- **Annual recurring revenue (ARR):** the yearly value of subscriptions customers pay for again and again. The headline number for subscription businesses.\n- **Monthly recurring revenue (MRR):** the same, counted per month.\n- **Churn (churn rate):** the share of customers, or of revenue, lost in a period because people stop paying.\n- **Net revenue retention (NRR):** how much of last year's revenue from existing customers you still have, counting upgrades and losses. Over 100% means existing customers grow on their own.\n- **Customer acquisition cost (CAC):** what it costs in sales and marketing to win one new customer.\n- **Lifetime value (LTV, CLV):** the total a customer is expected to pay over the whole relationship. Often compared with CAC.\n- **Bookings:** the value of contracts signed in a period, whether or not the money has arrived.\n- **Sales pipeline:** the deals in progress, from first contact to signature, usually with a chance of closing for each.\n- **Upsell / cross-sell:** selling an existing customer more of the same (upsell) or a different product (cross-sell).\n- **Total addressable market (TAM):** everyone who could possibly buy the product, as a yearly sum of money.\n- **Go-to-market (GTM):** the plan for how a product reaches customers: who it is for, the price, and the sales and marketing channels.\n- **Year over year (YoY):** compared with the same period a year earlier.\n- **Quarter over quarter (QoQ):** compared with the previous three months.\n</document>\n\n<document path=\"glossary-business-and-finance.md (part 3)\">\n## Costs, profit and cash\n- **Gross margin:** what is left from revenue after the direct cost of delivering the product, as a percentage.\n- **EBITDA:** earnings before interest, taxes, depreciation and amortisation. A rough measure of operating profit.\n- **Profit and loss (P&L):** the statement of income minus costs over a period.\n- **Cash flow:** money actually coming in and going out, which can differ a lot from profit.\n- **Burn rate:** how much cash a company spends each month beyond what it earns.\n- **Runway:** how many months the cash lasts at the current burn rate.\n- **Capital expenditure (capex):** spending on things that last for years, such as equipment.\n- **Operating expenditure (opex):** day-to-day running costs, such as salaries and rent.\n- **Accounts receivable:** money customers owe for work already invoiced.\n- **Headcount:** the number of people employed.\n- **Full-time equivalent (FTE):** staff counted as full-time workers, so two half-time people make one FTE.\n</document>",
+  "starter.relevant.2" : "<document path=\"about-me.md (part 1)\">\n# About me\n\nUndertone reads this with every question. Fill in what helps, and delete what does not apply.\n\n- Name:\n- Role and team:\n- What I know well (do not explain these to me):\n- What I do not know well (explain these in everyday words, with the technical term second):\n- What I am likely to be asked about in meetings:\n- How I like answers: short enough to say out loud, honest when something is not known, and never with made-up numbers.\n</document>\n\n<document path=\"company.md (part 1)\">\n# Company notes\n\nReplace the notes under each heading with facts about your company, or point Undertone at the folder where your company already keeps its shared notes (Settings, under Context). Short, factual notes work best: the AI answers only from what it finds here, in earlier meetings and in the conversation.\n\n## What we do\n(One or two sentences anyone could repeat.)\n\n## Products and services\n(Names, what each does, who it is for, prices if people ask.)\n\n## Customers and partners\n(Who they are and what we do with them.)\n\n## People and who owns what\n(Names, roles, and who to ask about what.)\n\n## Current projects and dates\n(What is under way, who leads it, the next milestone.)\n\n## Numbers people ask about\n(Team size, revenue band, key metrics, with the date each was true.)\n\n## Words we use\n(Internal names and abbreviations. Put them in a file with \"glossary\" in its name to get instant explanations.)\n</document>\n\n<document path=\"glossary-business-and-finance.md (part 1)\">\n# Glossary: business and finance\n</document>\n\n<document path=\"glossary-business-and-finance.md (part 3)\">\n## Costs, profit and cash\n- **Gross margin:** what is left from revenue after the direct cost of delivering the product, as a percentage.\n- **EBITDA:** earnings before interest, taxes, depreciation and amortisation. A rough measure of operating profit.\n- **Profit and loss (P&L):** the statement of income minus costs over a period.\n- **Cash flow:** money actually coming in and going out, which can differ a lot from profit.\n- **Burn rate:** how much cash a company spends each month beyond what it earns.\n- **Runway:** how many months the cash lasts at the current burn rate.\n- **Capital expenditure (capex):** spending on things that last for years, such as equipment.\n- **Operating expenditure (opex):** day-to-day running costs, such as salaries and rent.\n- **Accounts receivable:** money customers owe for work already invoiced.\n- **Headcount:** the number of people employed.\n- **Full-time equivalent (FTE):** staff counted as full-time workers, so two half-time people make one FTE.\n</document>",
+  "starter.totalCharacters" : 10312
+}

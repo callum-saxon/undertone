@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The shared logic: prompts, transcript, context search, request building.
+       A copy of mac/Sources/UndertoneCore, checked against it by the parity tests. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Undertone.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Undertone.Tests" />
+  </ItemGroup>
+</Project>

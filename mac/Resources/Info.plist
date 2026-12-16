@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Undertone</string>
+	<key>CFBundleExecutable</key>
+	<string>Undertone</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>io.github.callum-saxon.undertone</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Undertone</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Undertone: meeting notes and live answers, on your own computer.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Undertone listens to your microphone while you record a meeting, to write the transcript. Speech is turned into text on this Mac.</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>Undertone records the sound of your online call (the other people speaking) while you record a meeting, to write the transcript.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Undertone uses Apple's on-device speech recognition to turn the meeting into text.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Undertone can use an AI model running on another computer on your network, if you choose one in Settings.</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,129 @@
+name: Mac
+
+on:
+  pull_request:
+    paths: ["mac/**", "shared/**", "context/**", "VERSION", ".github/workflows/mac.yml"]
+  push:
+    branches: [main]
+    paths: ["mac/**", "shared/**", "context/**", "VERSION", ".github/workflows/mac.yml"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+# A newer push cancels an older run of the same branch.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # The small models used by the tests (a 1 MB test language model, the 27 MB voice model), kept between runs.
+  UNDERTONE_MODEL_CACHE: ${{ github.workspace }}/.models
+  # The llama.cpp release that runs Undertone's own model, shipped in the app.
+  LLAMA_CPP_TAG: b13358
+
+jobs:
+  shared-logic:
+    name: Shared logic tests (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.2
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: mac
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v4
+        with:
+          path: .models
+          key: test-models-v2
+      - name: Get llama.cpp's server and sherpa-onnx, to test Undertone's own model and voice prints
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          apt-get update -qq && apt-get install -y -qq curl unzip jq libgomp1 > /dev/null
+          api="https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/$LLAMA_CPP_TAG"
+          url=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "$api" | jq -r '.assets[] | select(.name | test("bin-ubuntu-x64\\.(zip|tar\\.gz)$")) | .browser_download_url' | head -1)
+          echo "Using $url"
+          mkdir -p /tmp/llama && cd /tmp/llama
+          curl -fsSL -o llama.pkg "$url"
+          case "$url" in *.zip) unzip -q llama.pkg ;; *) tar -xzf llama.pkg ;; esac
+          server=$(find /tmp/llama -name llama-server -type f | head -1)
+          chmod +x "$server"
+          echo "UNDERTONE_LLAMA_SERVER=$server" >> "$GITHUB_ENV"
+          mkdir -p /tmp/sherpa && cd /tmp/sherpa
+          curl -fsSL -o sherpa.nupkg https://www.nuget.org/api/v2/package/org.k2fsa.sherpa.onnx.runtime.linux-x64/2.0.4
+          echo "9b6c1a217759911ba634c68aa7950c227ae9809c333bc4cb16c2ec487d9a28d8  sherpa.nupkg" | sha256sum -c -
+          unzip -q sherpa.nupkg 'runtimes/linux-x64/native/*'
+          echo "UNDERTONE_SHERPA_LIB=/tmp/sherpa/runtimes/linux-x64/native" >> "$GITHUB_ENV"
+      - name: Run tests (including the checks shared with Windows, own model, voice prints)
+        run: swift test
+
+  mac-app:
+    name: Mac app (macOS 26)
+    runs-on: macos-26
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: mac
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Show the tools
+        run: |
+          sw_vers
+          xcodebuild -version
+          swift --version
+
+      - name: Build the app
+        run: ./scripts/build-app.sh
+
+      - name: Self-test (settings, context files, glossary, request format, model server and voice library inside)
+        run: '"dist/Undertone.app/Contents/MacOS/Undertone" --self-test'
+
+      - uses: actions/cache@v4
+        with:
+          path: .models
+          key: test-models-v2
+
+      - name: Built-in AI self-test (the shipped llama.cpp server with a tiny model, and voice prints)
+        run: |
+          mkdir -p "$UNDERTONE_MODEL_CACHE"
+          cd "$UNDERTONE_MODEL_CACHE"
+          [ -f stories260K.gguf ] || curl -fsSL -o stories260K.gguf https://huggingface.co/ggml-org/models/resolve/main/tinyllamas/stories260K.gguf
+          [ -f wespeaker_en_voxceleb_resnet34_LM.onnx ] || curl -fsSL -o wespeaker_en_voxceleb_resnet34_LM.onnx https://huggingface.co/csukuangfj/speaker-embedding-models/resolve/main/wespeaker_en_voxceleb_resnet34_LM.onnx
+          cd "$GITHUB_WORKSPACE/mac"
+          "dist/Undertone.app/Contents/MacOS/Undertone" --self-test-ai --model "$UNDERTONE_MODEL_CACHE/stories260K.gguf" \
+            --voice-model "$UNDERTONE_MODEL_CACHE/wespeaker_en_voxceleb_resnet34_LM.onnx" --wav ../shared/test-audio/jfk.wav
+
+      - name: Speech self-test (on-device transcription of a spoken sentence)
+        # Cloud Macs cannot always download Apple's speech model, so this
+        # step is reported but does not fail the build.
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          say -o /tmp/speech.aiff "Welcome everyone. Today we will review the sales results and the timeline for the product launch."
+          "dist/Undertone.app/Contents/MacOS/Undertone" --self-test-speech /tmp/speech.aiff --expect "sales,timeline,launch" --locale en-US
+
+      - name: Claude check (only if the ANTHROPIC_API_KEY secret is set)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: '"dist/Undertone.app/Contents/MacOS/Undertone" --self-test-claude'
+
+      - name: Keep the app as a download
+        uses: actions/upload-artifact@v4
+        with:
+          name: Undertone-macOS
+          path: mac/dist/*.zip
+          retention-days: 30
+
+      - name: Publish to the release (main branch and version tags)
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ../.github/scripts/release.sh dist/*.zip

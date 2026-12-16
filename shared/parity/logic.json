@@ -1,0 +1,146 @@
+{
+  "autoAnswer" : [
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true
+  ],
+  "explainScheduler" : [
+    {
+      "newWords" : 13,
+      "now" : 5,
+      "run" : false
+    },
+    {
+      "newWords" : 0,
+      "now" : 10,
+      "run" : true
+    },
+    {
+      "newWords" : 13,
+      "now" : 15,
+      "run" : false
+    },
+    {
+      "newWords" : 26,
+      "now" : 22,
+      "run" : false
+    },
+    {
+      "newWords" : 0,
+      "now" : 30,
+      "run" : true
+    },
+    {
+      "newWords" : 13,
+      "now" : 45,
+      "run" : false
+    },
+    {
+      "newWords" : 0,
+      "now" : 50,
+      "run" : true
+    }
+  ],
+  "model.builtIn" : [
+    "qwen3-4b-instruct-2507",
+    "qwen3-4b-instruct-2507",
+    "qwen3-4b-instruct-2507"
+  ],
+  "model.claude" : [
+    "claude-opus-5-5",
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+  ],
+  "model.local" : [
+    "qwen3:8b",
+    "qwen3:8b",
+    "qwen3:8b"
+  ],
+  "modes" : [
+    {
+      "display" : "Online meeting",
+      "mic" : "me",
+      "name" : "online"
+    },
+    {
+      "display" : "In person",
+      "mic" : "room",
+      "name" : "inPerson"
+    }
+  ],
+  "record.duration" : [
+    1800,
+    0
+  ],
+  "record.full" : {
+    "cards" : [
+      {
+        "at" : 12.5,
+        "body" : "Next spring.",
+        "kind" : "answer",
+        "title" : "When?"
+      }
+    ],
+    "endedAt" : "2026-12-16T10:45:00Z",
+    "id" : "12345678-1234-1234-1234-123456789012",
+    "mode" : "online",
+    "notesModel" : "claude-opus-5-5",
+    "segments" : [
+      {
+        "end" : 3.2,
+        "id" : "00000000-0000-0000-0000-000000000000",
+        "speaker" : "them",
+        "start" : 0,
+        "text" : "Morning all, shall we start with the microbiome results?"
+      },
+      {
+        "end" : 6,
+        "id" : "00000000-0000-0000-0000-000000000000",
+        "speaker" : "me",
+        "start" : 3.5,
+        "text" : "Yes, I've got the 16S data here."
+      },
+      {
+        "end" : 9.9,
+        "id" : "00000000-0000-0000-0000-000000000000",
+        "speaker" : "them",
+        "start" : 6.2,
+        "text" : "Alex, how does the bridging study timeline look?"
+      },
+      {
+        "end" : 70.5,
+        "id" : "00000000-0000-0000-0000-000000000000",
+        "speaker" : "room",
+        "start" : 65,
+        "text" : "The gut microbiome and ADCs both came up."
+      },
+      {
+        "end" : 3730,
+        "id" : "00000000-0000-0000-0000-000000000000",
+        "speaker" : "them",
+        "start" : 3725,
+        "text" : "Any thoughts on the in-silico trial?"
+      }
+    ],
+    "startedAt" : "2026-12-16T10:15:00Z",
+    "title" : "Bridging study plan"
+  },
+  "record.open" : {
+    "cards" : [
+
+    ],
+    "id" : "12345678-1234-1234-1234-123456789012",
+    "mode" : "inPerson",
+    "segments" : [
+
+    ],
+    "startedAt" : "2026-12-16T10:15:00Z",
+    "title" : "Meeting"
+  }
+}

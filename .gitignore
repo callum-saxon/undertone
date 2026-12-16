@@ -1,0 +1,20 @@
+# Mac (Swift)
+.build/
+.swiftpm/
+mac/dist/
+*.xcodeproj/
+xcuserdata/
+DerivedData/
+.DS_Store
+/Packages
+
+# Windows (.NET)
+bin/
+obj/
+.vs/
+*.user
+windows/dist/
+windows/artifacts/
+TestResults/
+.models/
+mac/.vendor/
