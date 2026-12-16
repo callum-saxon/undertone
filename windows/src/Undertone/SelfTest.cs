@@ -48,6 +48,7 @@ internal static class SelfTest
                     "--self-test-speech" => await Speech(args, lines),
                     "--self-test-ai" => await BuiltInAi(args, lines),
                     "--self-test-ui" => await Screenshots(args, lines),
+                    "--self-test-devices" => await Devices(args, lines),
                     _ => Fail(lines, $"Unknown self-test {args[0]}"),
                 };
                 code = passed ? 0 : 1;
@@ -281,6 +282,63 @@ internal static class SelfTest
     }
 
     // Screenshots of every window with sample content, for a person to look at.
+
+    /// <summary>
+    /// Opens the real microphone and the computer's sound for a few seconds
+    /// each, exactly as a meeting does, and reports how much audio arrived and
+    /// how loud it was. Nothing is saved.
+    /// </summary>
+    private static async Task<bool> Devices(string[] args, List<string> lines)
+    {
+        var seconds = int.TryParse(Arg(args, "--seconds"), out var s) ? Math.Clamp(s, 1, 30) : 3;
+        var settings = SettingsStore.Load();
+        lines.Add($"     microphones: {string.Join(", ", AudioDevices.Microphones().Select(m => m.Name))}");
+        lines.Add($"     chosen in Settings: {(string.IsNullOrEmpty(settings.MicrophoneId) ? "the default microphone" : settings.MicrophoneId)}");
+        var ok = true;
+        var sources = new (string Label, Func<WasapiSource> Make, bool NeedsSound)[]
+        {
+            ("microphone", () => WasapiSource.Microphone(settings.MicrophoneId), true),
+            ("computer sound", WasapiSource.ComputerSound, false),
+        };
+        foreach (var (label, make, needsSound) in sources)
+        {
+            try
+            {
+                using var source = make();
+                var gate = new object();
+                long samples = 0;
+                var rate = 0;
+                float peak = 0;
+                string? stopped = null;
+                source.Samples += (mono, sampleRate) =>
+                {
+                    lock (gate)
+                    {
+                        samples += mono.Length;
+                        rate = sampleRate;
+                        foreach (var x in mono) peak = Math.Max(peak, Math.Abs(x));
+                    }
+                };
+                source.Stopped += reason => stopped = reason;
+                await Task.Run(source.Start);
+                await Task.Delay(TimeSpan.FromSeconds(seconds));
+                source.Stop();
+                await Task.Delay(200);
+                double heard;
+                lock (gate) heard = rate > 0 ? samples / (double)rate : 0;
+                var passed = stopped is null && (!needsSound || heard >= seconds * 0.6);
+                var note = !needsSound && heard == 0 ? " (nothing was playing, so Windows sent no sound; that is normal)" : "";
+                lines.Add($"{(passed ? "ok  " : "FAIL")} {label} opened: {source.Name}, {heard:0.0} s of audio in {seconds} s at {rate} Hz, loudest {peak:0.000}{note}{(stopped is null ? "" : $", stopped by itself: {stopped}")}");
+                ok &= passed;
+            }
+            catch (Exception e)
+            {
+                lines.Add($"FAIL {label}: {e.Message}");
+                ok = false;
+            }
+        }
+        return ok;
+    }
 
     private static async Task<bool> Screenshots(string[] args, List<string> lines)
     {

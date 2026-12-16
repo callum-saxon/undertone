@@ -23,22 +23,36 @@ internal sealed class WasapiSource : IAudioSource
 
     /// <summary>
     /// The microphone with this id. With no id (or if it is unplugged), the
-    /// default microphone, following Windows if the default changes.
+    /// microphone Windows uses by default when the recording starts.
     /// </summary>
+    /// <remarks>
+    /// The device is always named explicitly. NAudio's automatic stream
+    /// routing (following the default as it changes) activates
+    /// asynchronously and fails with a plain Build(); if the microphone goes
+    /// away mid-meeting, Stopped says so instead.
+    /// </remarks>
     public static WasapiSource Microphone(string? deviceId)
     {
-        if (!string.IsNullOrEmpty(deviceId) && AudioDevices.FindMicrophone(deviceId) is { } chosen && chosen.ID == deviceId)
-        {
-            return new WasapiSource(chosen.FriendlyName, () => new WasapiRecorderBuilder().WithDevice(chosen).Build());
-        }
-        var name = AudioDevices.DefaultMicrophoneName()
+        var device = AudioDevices.FindMicrophone(deviceId)
             ?? throw new InvalidOperationException("No microphone was found. Plug one in, or check Windows Settings, System, Sound, Input.");
-        return new WasapiSource(name, () => new WasapiRecorderBuilder().WithDefaultDeviceStreamRouting().Build());
+        var id = device.ID;
+        return new WasapiSource(device.FriendlyName, () => new WasapiRecorderBuilder().WithDevice(AudioDevices.Find(id, DataFlow.Capture)).Build());
     }
 
-    /// <summary>Everything the computer plays: the other people on the call.</summary>
-    public static WasapiSource ComputerSound() =>
-        new("Computer sound", () => new WasapiRecorderBuilder().WithLoopbackCapture().Build());
+    /// <summary>
+    /// Everything the computer plays: the other people on the call. Uses the
+    /// speakers or headphones that are the default when recording starts.
+    /// </summary>
+    public static WasapiSource ComputerSound()
+    {
+        var name = AudioDevices.DefaultSpeakers()?.FriendlyName;
+        return new WasapiSource(name is null ? "Computer sound" : $"Computer sound ({name})", () =>
+        {
+            var device = AudioDevices.DefaultSpeakers()
+                ?? throw new InvalidOperationException("No speakers or headphones were found, so there is no computer sound to record.");
+            return new WasapiRecorderBuilder().WithDevice(device).WithLoopbackCapture().Build();
+        });
+    }
 
     public void Start()
     {
@@ -164,6 +178,33 @@ internal static class AudioDevices
         {
             return false;
         }
+    }
+
+    /// <summary>The speakers or headphones Windows plays through by default.</summary>
+    public static MMDevice? DefaultSpeakers()
+    {
+        var enumerator = new MMDeviceEnumerator();
+        return enumerator.TryGetDefaultAudioEndpoint(DataFlow.Render, Role.Console, out var device) ? device : null;
+    }
+
+    /// <summary>
+    /// A fresh handle on a device by id, made on the thread that records with
+    /// it. Throws a plain message if it has gone.
+    /// </summary>
+    public static MMDevice Find(string id, DataFlow flow)
+    {
+        try
+        {
+            var device = new MMDeviceEnumerator().GetDevice(id);
+            if (device.State == DeviceState.Active) return device;
+        }
+        catch (Exception)
+        {
+            // Reported below.
+        }
+        throw new InvalidOperationException(flow == DataFlow.Capture
+            ? "The microphone is no longer available. Check it is plugged in, or pick another in Settings, under Meetings."
+            : "The speakers or headphones are no longer available.");
     }
 
     public static MMDevice? FindMicrophone(string? id)
